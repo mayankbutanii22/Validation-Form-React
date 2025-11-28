@@ -1,0 +1,33 @@
+.card {
+width: 420px;
+border-radius: 14px;
+padding: 22px;
+background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+color: #e6eef8;
+backdrop-filter: blur(6px);
+}
+.header { margin-bottom: 10px; }
+.header h2 { margin:0; font-size:20px; color:#fff; }
+.sub { margin:6px 0 0 0; color:#a8c0ff; font-size:13px; }
+
+
+.toggleRow { display:flex; gap:8px; margin:12px 0; }
+.tab { flex:1; padding:8px 10px; border-radius:10px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:#bcd2ff; cursor:pointer; }
+.active { background: linear-gradient(90deg,#12203a,#1a2740); box-shadow: inset 0 -2px 8px rgba(0,0,0,0.6); color:#fff; }
+
+
+.form { display:flex; flex-direction:column; gap:12px; }
+.pwContainer { position:relative; }
+.showHideRow { position:absolute; right:8px; top:32px; }
+.showBtn { background:transparent; border:none; color:#9fc7ff; cursor:pointer; font-size:13px; }
+
+
+.primary { margin-top:8px; padding:10px; border-radius:10px; border:none; cursor:pointer; font-weight:600; background: linear-gradient(90deg,#2563eb,#7c3aed); color:white; }
+.linkBtn { background:transparent; border:none; color:#9fc7ff; cursor:pointer; margin-left:8px; }
+.altRow { display:flex; align-items:center; justify-content:flex-start; gap:6px; margin-top:6px; }
+.footer { margin-top:10px; text-align:center; color:#8ea7ff; }
+
+
+/* small responsive */
+@media (max-width:480px){ .card{ width:92vw; padding:14px;} }
