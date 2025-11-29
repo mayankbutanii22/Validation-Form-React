@@ -3,7 +3,7 @@ import styles from './SignupLogin.module.css';
 import InputField from './InputField';
 import PasswordStrengthBar from './PasswordStrengthBar';
 import { useDispatch, useSelector } from 'react-redux';
-import { signupUser, loginUser, selectAuth } from '../Redux/authSlice';
+import { signupUser, loginUser, selectAuth, resetAuthStatus } from '../Redux/authSlice';
 
 const initialSignup = { name: '', email: '', phone: '', password: '' };
 const initialLogin = { email: '', password: '' };
@@ -15,6 +15,7 @@ export default function SignupLogin() {
   const [mode, setMode] = useState('signup'); // 'signup' or 'login'
 
   // local form states
+  
   const [signup, setSignup] = useState(() => {
     const s = sessionStorage.getItem('signupForm');
     return s ? JSON.parse(s) : initialSignup;
@@ -30,6 +31,25 @@ export default function SignupLogin() {
 
   useEffect(() => { sessionStorage.setItem('signupForm', JSON.stringify(signup)); }, [signup]);
   useEffect(() => { sessionStorage.setItem('loginForm', JSON.stringify(login)); }, [login]);
+
+useEffect(() => {
+  if (auth.status === 'success') {
+    alert(`${mode === 'signup' ? 'Signup' : 'Login'} successful!`);
+    setTimeout(() => {
+      setSignup(initialSignup);
+      setLogin(initialLogin);
+      setPasswordScore(0);
+      dispatch(resetAuthStatus());
+    }, 0);
+  } else if (auth.status === 'failed') {
+    alert(auth.error);
+    setTimeout(() => {
+      dispatch(resetAuthStatus());
+    }, 0);
+  }
+}, [auth.status, auth.error, mode, dispatch]);
+
+
 
   // Regex validators
   const emailRegex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
@@ -47,6 +67,7 @@ export default function SignupLogin() {
   };
 
   // inline validation
+
   const validateSignup = (fieldVals = signup) => {
     const temp = { ...errors };
     if ('name' in fieldVals)
